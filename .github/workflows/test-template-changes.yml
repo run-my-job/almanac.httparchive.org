@@ -17,7 +17,7 @@
 #
 name: Test Template Changes
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   pull_request:
     paths:
       - '**/package.json'
@@ -25,27 +25,27 @@ on:
 jobs:
   build:
     name: Build and Test Template Changes
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: github.repository == 'HTTPArchive/almanac.httparchive.org'
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v4
-      with:
-        fetch-depth: 0
-    - name: Setup Node.js for use with actions
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-    - name: Test Template Changes
-      run: ./src/tools/scripts/test_template_changes.sh
-    - name: 'Comment PR'
-      uses: actions/github-script@v7
-      if: github.event_name == 'pull_request' && env.PR_COMMENT != ''
-      with:
-        github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Node.js for use with actions
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Test Template Changes
+        run: ./src/tools/scripts/test_template_changes.sh
+      - name: 'Comment PR'
+        uses: actions/github-script@v7
+        if: github.event_name == 'pull_request' && env.PR_COMMENT != ''
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
         # yamllint disable rule:line-length
-        script: |
-          const { issue: { number: issue_number }, repo: { owner, repo }  } = context;
-          // Unescape any escaped comments so code blocks appear correctly
-          const pr_comment = process.env.PR_COMMENT.replace(/%0A/g,'\n').replace(/%0D/g,'\r').replace(/%27/g,"'").replace(/%22/g,'"').replace(/%25/g,'%');
-          github.rest.issues.createComment({ issue_number, owner, repo, body: pr_comment });
+          script: |
+            const { issue: { number: issue_number }, repo: { owner, repo }  } = context;
+            // Unescape any escaped comments so code blocks appear correctly
+            const pr_comment = process.env.PR_COMMENT.replace(/%0A/g,'\n').replace(/%0D/g,'\r').replace(/%27/g,"'").replace(/%22/g,'"').replace(/%25/g,'%');
+            github.rest.issues.createComment({ issue_number, owner, repo, body: pr_comment });

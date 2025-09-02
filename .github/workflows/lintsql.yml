@@ -4,14 +4,13 @@
 #
 name: Lint SQL
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   pull_request:
-    paths:
-      src/requirements.txt
+    paths: src/requirements.txt
 jobs:
   lint:
     name: Lint SQL
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -24,8 +23,8 @@ jobs:
           python-version: '3.12'
       - name: Lint SQL code
         if: |
-            github.event_name == 'workflow_dispatch' ||
-            startsWith(github.event.pull_request.title,'Bump sqlfluff') == true
+          github.event_name == 'workflow_dispatch' ||
+          startsWith(github.event.pull_request.title,'Bump sqlfluff') == true
         run: |
           pip install -r src/requirements.txt
           sqlfluff lint sql -p 4

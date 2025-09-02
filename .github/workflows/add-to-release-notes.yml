@@ -6,16 +6,13 @@
 # Excluding certain automated commits (e.g. Generate Chapters or Ebooks)
 #
 name: Add to Release Notes
-on:
-  push:
-    branches:
-      - main
+on: push
 jobs:
   release-notes:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: github.repository == 'HTTPArchive/almanac.httparchive.org'
     steps:
-    - name: Update release notes
-      uses: release-drafter/release-drafter@v6.1.0
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Update release notes
+        uses: release-drafter/release-drafter@v6.1.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

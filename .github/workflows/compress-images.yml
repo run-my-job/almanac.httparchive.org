@@ -13,29 +13,11 @@
 # 4) Finally it can be kicked off manually and it will open a PR if necessary.
 
 name: Compress Images
-on:
-  push:
-    branches:
-      - main
-    paths:
-      - '**.jpg'
-      - '**.jpeg'
-      - '**.png'
-      - '**.webp'
-  pull_request:
-    paths:
-      - '**.jpg'
-      - '**.jpeg'
-      - '**.png'
-      - '**.webp'
-  workflow_dispatch:
-  schedule:
-    # Run a full compression every Sunday at 11pm to start the week right
-    - cron: '00 23 * * 0'
+on: push
 jobs:
   build:
     name: Compress All Images
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     # Only run on main repo on and PRs that match the main repo
     if: |
       github.repository == 'HTTPArchive/almanac.httparchive.org' &&
@@ -67,4 +49,5 @@ jobs:
       - name: Check Outputs
         # If it's not a pull request then commit any changes as a new PR
         if: steps.cpr.outputs.pull-request-number != ''
-        run: echo "Pull Request Number - ${{ steps.cpr.outputs.pull-request-number }}"
+        run: echo "Pull Request Number - ${{ 
+          steps.cpr.outputs.pull-request-number }}"

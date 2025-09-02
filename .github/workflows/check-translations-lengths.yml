@@ -18,7 +18,7 @@ on:
     #        │ │ │ │ │
     #        * * * * *
     - cron: '45 9 * * 0'
-  workflow_dispatch:
+  workflow_dispatch: null
   pull_request:
     paths:
       - 'src/content/*/*/*.md'
@@ -28,7 +28,7 @@ on:
 jobs:
   check_lengths:
     name: Check Lengths
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -52,7 +52,8 @@ jobs:
           cd this_run/src
           ./tools/scripts/check_translation_length.sh
       - name: Test all translations
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 
+          'schedule'
         run: |
           cd this_run/src
           ./tools/scripts/check_translation_length.sh -a
